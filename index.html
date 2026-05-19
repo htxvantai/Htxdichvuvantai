@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hợp Tác Xã Dịch Vụ Vận Tải - Uy Tín & Chuyên Nghiệp</title>
+    <style>
+        /* ==================== THIẾT LẬP CHUNG ==================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            /* Nền xám xanh nhẹ để làm nổi bật các khối khung màu trắng */
+            background-color: #f0f4f8; 
+            color: #1e293b;
+            line-height: 1.6;
+            padding-top: 80px; /* Bù khoảng trống cho menu cố định */
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* KHUNG PHÂN CHIA CÁC MỤC ĐÓNG KHUNG RIÊNG BIỆT */
+        section {
+            background-color: #ffffff;
+            margin: 40px auto; 
+            padding: 60px 40px;
+            border-radius: 16px; 
+            box-shadow: 0 10px 30px rgba(13, 59, 102, 0.05); 
+            border: 1px solid #e2e8f0; /* Viền khung mảnh rõ ràng */
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 45px;
+            color: #0d3b66; 
+            font-weight: 700;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: #f4d35e; /* Gạch chân màu vàng sáng gốc */
+            margin: 12px auto 0;
+            border-radius: 2px;
+        }
+
+        /* ==================== THANH TIÊU ĐỀ NỀN MÀU XANH NAVY ĐẬM ==================== */
+        header {
+            background-color: #0d3b66; 
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            position: fixed; 
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+        }
+
+        /* Cụm Logo có xe con và xe tải 2 góc */
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-icon-car, .logo-icon-truck {
+            font-size: 24px;
+        }
+
+        .logo-text {
+            text-align: center;
+        }
+
+        .logo-title-main {
+            font-size: 20px;
+            font-weight: 800;
+            color: #ffffff; 
+            line-height: 1.1;
+            letter-spacing: 0.5px;
+        }
+
+        .logo-title-sub {
+            font-size: 10px;
+            display: block;
+            color: #f4d35e; 
+            font-weight: 600;
+            margin-top: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav ul li a {
+            font-weight: 600;
+            color: #cbd5e1; 
+            font-size: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        /* LƯỚT TỚI ĐÂU CHỮ SÁNG LÊN THEO MỤC ĐÓ */
+        nav ul li a.active, nav ul li a:hover {
+            color: #f4d35e !important; 
+            font-weight: 700;
+        }
+        
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: #f4d35e;
+            transition: 0.3s ease;
+            border-radius: 2px;
+        }
+        nav ul li a.active::after {
+            width: 100%; 
+        }
+
+        .hotline-top {
+            background-color: #f4d35e;
+            color: #0d3b66;
+            padding: 9px 20px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 14px;
+            transition: 0.3s;
+            box-shadow: 0 4px 10px rgba(244, 211, 94, 0.2);
+        }
+
+        .hotline-top:hover {
+            background-color: #ffffff;
+            color: #0d3b66;
+            transform: translateY(-1px);
+        }
+
+        /* ==================== BANNER CHÍNH (HERO) ==================== */
+        .hero {
+            background: linear-gradient(rgba(13, 59, 102, 0.85), rgba(13, 59, 102, 0.85)), 
+                        url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1200&q=80') no-repeat center/cover;
+            color: #ffffff;
+            padding: 90px 0;
+            text-align: center;
+            border-radius: 0 0 16px 16px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 35px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #f1f5f9;
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 15px;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background-color: #f4d35e;
+            color: #0d3b66;
+        }
+
+        .btn-primary:hover {
+            background-color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            border: 2px solid #ffffff;
+            color: #ffffff;
+        }
+
+        .btn-secondary:hover {
+            background-color: #ffffff;
+            color: #0d3b66;
+            transform: translateY(-2px);
+        }
+
+        /* ==================== KHỐI DANH SÁCH DỊCH VỤ ==================== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .service-card {
+            background: #f8fafc;
+            padding: 35px 20px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            background-color: #ffffff;
+            box-shadow: 0 10px 20px rgba(13, 59, 102, 0.06);
+            border-color: #0d3b66;
+        }
+
+        .service-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+
+        .service-card h3 {
+            font-size: 19px;
+            margin-bottom: 12px;
+            color: #0d3b66;
+            font-weight: 700;
+        }
+
+        .service-card p {
+            font-size: 14px;
+            color: #475569;
+        }
+
+        /* ==================== KHỐI CÁC DÒNG XE THẾ MẠNH ==================== */
+        .fleet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .fleet-card {
+            background: #f8fafc;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .fleet-card:hover {
+            transform: translateY(-5px);
+            background-color: #ffffff;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border-color: #cbd5e1;
+        }
+
+        .fleet-img-box {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .fleet-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .fleet-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            background-color: #0d3b66;
+            color: #ffffff;
+            padding: 4px 12px;
+            font-size: 11px;
+            font-weight: 700;
+            border-radius: 4px;
+        }
+
+        .fleet-info {
+            padding: 20px;
+        }
+
+        .fleet-info h3 {
+            font-size: 19px;
+            color: #0d3b66;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .fleet-desc {
+            font-size: 13.5px;
+            color: #475569;
+            margin-bottom: 15px;
+        }
+
+        .fleet-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .fleet-tag {
+            background-color: #ffffff;
+            color: #1e293b;
+            font-size: 11.5px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* ==================== KHỐI THẾ MẠNH / TẠI SAO CHỌN HTX ==================== */
+        .features {
+            background-color: #0d3b66; 
+            color: #ffffff;
+            border: none;
+        }
+
+        .features .section-title {
+            color: #ffffff;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+
+        .feature-item h3 {
+            font-size: 38px;
+            color: #f4d35e;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .feature-item p {
+            font-size: 15px;
+            color: #f8fafc;
+            font-weight: 600;
+        }
+
+        /* ==================== KHỐI FORM LIÊN HỆ ĐĂNG KÝ ==================== */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .contact-info h2 {
+            font-size: 28px;
+            color: #0d3b66;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .contact-info p {
+            margin-bottom: 25px;
+            color: #475569;
+            font-size: 15px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 18px;
+            font-size: 16px;
+            font-weight: 700;
+            color: #0d3b66;
+        }
+
+        .info-item a:hover {
+            text-decoration: underline;
+            color: #f4d35e;
+        }
+
+        .info-icon {
+            font-size: 22px;
+        }
+
+        .contact-form {
+            background-color: #f8fafc;
+            padding: 35px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 700;
+            font-size: 13.5px;
+            color: #0d3b66;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 6px;
+            outline: none;
+            font-size: 14.5px;
+            color: #0f172a;
+            background-color: #ffffff;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: #0d3b66;
+            box-shadow: 0 0 0 3px rgba(13, 59, 102, 0.1);
+        }
+
+        .btn-submit {
+            background-color: #0d3b66;
+            color: #ffffff;
+            border: none;
+            padding: 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 700;
+            width: 100%;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: #f4d35e;
+            color: #0d3b66;
+            transform: translateY(-2px);
+        }
+
+        /* ==================== CHÂN TRANG (FOOTER) ==================== */
+        footer {
+            background-color: #0f172a;
+            color: #cbd5e1;
+            padding: 40px 0 25px;
+            font-size: 14.5px;
+            border-radius: 16px 16px 0 0;
+        }
+
+        footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+
+        .footer-text h3 {
+            color: #ffffff;
+            font-weight: 700;
+            margin-bottom: 6px;
+            font-size: 20px;
+        }
+
+        .footer-text p {
+            color: #94a3b8;
+        }
+
+        .footer-hotline strong a {
+            color: #f4d35e;
+            font-size: 17px;
+        }
+
+        .copyright {
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* ==================== CỤM NÚT LIÊN HỆ DI CHUYỂN CỐ ĐỊNH (FLOATING CONTACT BUTTONS) ==================== */
+        .floating-contact-box {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 9999;
+        }
+
+        .floating-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .floating-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Nút Gọi Điện - Màu đỏ cam đậm tính ứng cứu / phản hồi nhanh */
+        .btn-float-phone {
+            background-color: #e63946;
+        }
+
+        /* Nút Zalo - Màu xanh thương hiệu gốc của Zalo */
+        .btn-float-zalo {
+            background-color: #0068ff;
+        }
+
+        /* Định dạng text/icon bên trong nút tròn */
+        .floating-btn span {
+            color: #ffffff;
+            font-size: 24px;
+            font-weight: bold;
+            user-select: none;
+        }
+
+        /* Chữ Zalo làm mịn canh giữa */
+        .floating-btn .zalo-text {
+            font-family: Arial, sans-serif;
+            font-size: 16px;
+            letter-spacing: -1px;
+            font-weight: 900;
+            font-style: italic;
+        }
+
+        /* Hiệu ứng vòng sóng lan tỏa (Rung lắc thu hút chú ý) */
+        .floating-btn::before, .floating-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.6;
+            animation: phonePulse 1.8s infinite ease-in-out;
+        }
+
+        .floating-btn::after {
+            animation-delay: 0.6s;
+        }
+
+        .btn-float-phone::before, .btn-float-phone::after {
+            background-color: #e63946;
+        }
+
+        .btn-float-zalo::before, .btn-float-zalo::after {
+            background-color: #0068ff;
+        }
+
+        /* Hiệu ứng rung nhẹ cho bản thân nút bấm */
+        .floating-btn-animated {
+            animation: buttonShake 2.5s infinite ease-in-out;
+        }
+
+        /* Keyframes cho vòng sóng lan tỏa ngoài nút */
+        @keyframes phonePulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.6;
+            }
+            100% {
+                transform: scale(1.6);
+                opacity: 0;
+            }
+        }
+
+        /* Keyframes hiệu ứng rung nhẹ báo động của nút */
+        @keyframes buttonShake {
+            0%, 90%, 100% { transform: rotate(0deg) scale(1); }
+            92% { transform: rotate(-8deg) scale(1.03); }
+            94% { transform: rotate(8deg) scale(1.03); }
+            96% { transform: rotate(-8deg) scale(1.03); }
+            98% { transform: rotate(8deg) scale(1.03); }
+        }
+
+        /* ĐÁP ỨNG THIẾT BỊ DI ĐỘNG */
+        @media (max-width: 768px) {
+            body {
+                padding-top: 135px; 
+            }
+            header .container {
+                flex-direction: column;
+                gap: 10px;
+            }
+            nav ul {
+                gap: 15px;
+            }
+            section {
+                padding: 35px 20px;
+                margin: 20px 10px;
+            }
+            .hero h1 {
+                font-size: 28px;
+            }
+            .hero p {
+                font-size: 15px;
+            }
+            .btn-group {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            /* Đưa cụm nút sát lề hơn một chút trên màn hình điện thoại nhỏ */
+            .floating-contact-box {
+                bottom: 20px;
+                right: 20px;
+                gap: 12px;
+            }
+            .floating-btn {
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo-area">
+                <div class="logo-icon-car">🚗</div>
+                <div class="logo-text">
+                    <div class="logo-title-main"> HỢP TÁC XÃ DỊCH VỤ VẬN TẢI</div>
+                    <span class="logo-title-sub">UY TÍN - CHUYÊN NGHIỆP</span>
+                </div>
+                <div class="logo-icon-truck">🚚</div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active">Trang Chủ</a></li>
+                    <li><a href="#services" class="nav-link">Dịch Vụ</a></li>
+                    <li><a href="#fleet" class="nav-link">Đội Xe</a></li>
+                    <li><a href="#features" class="nav-link">Thế Mạnh</a></li>
+                    <li><a href="#contact" class="nav-link">Liên Hệ</a></li>
+                </ul>
+            </nav>
+            <a href="tel:0921926262" class="hotline-top">Hotline: 092.192.6262</a>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="container">
+            <h1>HỢP TÁC XÃ DỊCH VỤ VẬN TẢI</h1>
+            <p>Giải pháp vận tải toàn diện — Hỗ trợ cấp phù hiệu xe nhanh gọn, lắp định vị hợp chuẩn, liên kết các ứng dụng gọi xe công nghệ và điều hành vận tải hành khách, hàng hóa chuyên nghiệp.</p>
+            <div class="btn-group">
+                <a href="#contact" class="btn btn-primary">Đăng Ký Thành Viên</a>
+                <a href="#fleet" class="btn btn-secondary">Xem Đội Xe Thế Mạnh</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <section id="services">
+            <h2 class="section-title">Dịch Vụ Của Chúng Tôi</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🚗</div>
+                    <h3>Xe Hợp Đồng & Tuyến</h3>
+                    <p>Quản lý và cung ứng dịch vụ xe hợp đồng, xe đưa đón sân bay, xe du lịch đời mới từ 4-45 chỗ chất lượng cao.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📱</div>
+                    <h3>Liên Kết Xe Công Nghệ</h3>
+                    <p>Giải quyết nhanh gọn thủ tục pháp lý, giúp tài xế thuận lợi tham gia vào các hãng gọi xe công nghệ lớn.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🚚</div>
+                    <h3>Vận Tải Hàng Hóa</h3>
+                    <p>Lưu thông hàng hóa an toàn, tối ưu thời gian bằng hệ thống xe tải đa tải trọng chạy tuyến nội tỉnh và liên tỉnh.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📝</div>
+                    <h3>Cấp Phù Hiệu & Định Vị</h3>
+                    <p>Xử lý hồ sơ cấp phù hiệu "Xe Hợp Đồng", "Xe Tải" và lắp đặt thiết bị định vị giám sát hành trình đúng chuẩn GTVT.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="fleet">
+            <h2 class="section-title">Các Dòng Xe Đội Ngũ Thế Mạnh</h2>
+            <div class="fleet-grid">
+                <div class="fleet-card">
+                    <div class="fleet-img-box">
+                        <span class="fleet-badge">DỊCH VỤ</span>
+                        <img src="https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=500&q=80" alt="Xe dịch vụ">
+                    </div>
+                    <div class="fleet-info">
+                        <h3>Đội Xe Sedan & SUV (4 - 7 Chỗ)</h3>
+                        <p class="fleet-desc">Đầy đủ dòng xe dịch vụ, xe tiện chuyến đời mới, không gian rộng rãi, đáp ứng mọi hành trình của hành khách.</p>
+                        <div class="fleet-tags">
+                            <span class="fleet-tag">Xpander</span>
+                            <span class="fleet-tag">Vios</span>
+                            <span class="fleet-tag">Veloz</span>
+                            <span class="fleet-tag">Innova</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fleet-card">
+                    <div class="fleet-img-box">
+                        <span class="fleet-badge">CÔNG NGHỆ XANH</span>
+                        <img src="https://images.unsplash.com/photo-1563720223185-11003d516935?auto=format&fit=crop&w=500&q=80" alt="Xe điện">
+                    </div>
+                    <div class="fleet-info">
+                        <h3>Đội Xe Điện Tiên Phong</h3>
+                        <p class="fleet-desc">Tối ưu chi phí nhiên liệu tối đa, vận hành êm ái, mang lại hiệu suất lợi nhuận vượt trội cho anh em tài xế.</p>
+                        <div class="fleet-tags">
+                            <span class="fleet-tag">VinFast VF6</span>
+                            <span class="fleet-tag">VinFast VF8</span>
+                            <span class="fleet-tag">Vinfast VFe34</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="fleet-card">
+                    <div class="fleet-img-box">
+                        <span class="fleet-badge">VẬN TẢI</span>
+                        <img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=500&q=80" alt="Xe tải">
+                    </div>
+                    <div class="fleet-info">
+                        <h3>Đội Xe Tải Đa Trọng Tải</h3>
+                        <p class="fleet-desc">Năng lực vận chuyển vững vàng từ xe tải nhẹ đô thị đến xe tải trung liên tỉnh, có sẵn định vị và giấy phép lưu hành.</p>
+                        <div class="fleet-tags">
+                            <span class="fleet-tag">Xe 1 Tấn</span>
+                            <span class="fleet-tag">Xe 2.5 Tấn</span>
+                            <span class="fleet-tag">Xe 5 Tấn</span>
+                            <span class="fleet-tag">Thùng Bạt/Kín</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="features">
+            <h2 class="section-title">Giá Trị Chúng Tôi Mang Lại</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <h3>1000+</h3>
+                    <p>Xã viên đồng hành tin tưởng</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Minh Bạch</h3>
+                    <p>Thủ tục nhanh gọn, đúng cam kết</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Hỗ Trợ</h3>
+                    <p>Đồng hành cùng tài xế 24/7</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Tiết Kiệm</h3>
+                    <p>Chi phí quản lý cạnh tranh nhất</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact">
+            <div class="contact-container">
+                <div class="contact-info">
+                    <h2>Tư Vấn Thủ Trực Tuyến</h2>
+                    <p>Cần vào hợp tác xã xin cấp phù hiệu gấp, đổi biển vàng hay cần hỗ trợ giải pháp vận tải? Hãy điền thông tin, chúng tôi sẽ gọi lại ngay.</p>
+                    
+                    <div class="info-item">
+                        <span class="info-icon">📍</span>
+                        <span>Địa chỉ: Hà Nội, Việt Nam</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">📞</span>
+                        <span>Hotline: <a href="tel:0921926262">092.192.6262</a></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-icon">✉️</span>
+                        <span>Email: daiphambk@gmail.com</span>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="registrationForm">
+                    <div class="form-group">
+                        <label for="fullName">Họ và tên *</label>
+                        <input type="text" id="fullName" placeholder="Nhập họ và tên của bạn" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phoneNumber">Số điện thoại *</label>
+                        <input type="tel" id="phoneNumber" placeholder="Nhập số điện thoại liên hệ" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="serviceSelect">Dịch vụ cần hỗ trợ *</label>
+                        <select id="serviceSelect" required>
+                            <option value="">-- Chọn dịch vụ cần tư vấn --</option>
+                            <option value="Xin cấp phù hiệu xe">Xin cấp phù hiệu xe (Hợp đồng / Xe tải)</option>
+                            <option value="Gia nhập HTX chạy xe công nghệ">Gia nhập HTX chạy xe công nghệ</option>
+                            <option value="Đổi Biển Vàng">Đổi Biển Vàng</option>
+                            <option value="Yêu cầu tư vấn khác">Yêu cầu tư vấn khác</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="noteText">Nội dung chi tiết (Không bắt buộc)</label>
+                        <textarea id="noteText" rows="4" placeholder="Ví dụ: Xe VinFast VF6 muốn xin phù hiệu chạy công nghệ..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-submit">Gửi Yêu Cầu Tư Vấn</button>
+                </form>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-text">
+                <h3>HTX DỊCH VỤ VẬN TẢI</h3>
+                <p>Đồng hành tin cậy vững bước trên mọi chặng đường.</p>
+            </div>
+            <div class="footer-hotline">
+                <p>Tổng đài: <strong><a href="tel:0921926262">092.192.6262</a></strong></p>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; Hợp Tác Xã Dịch Vụ Vận Tải. Bản quyền được bảo lưu.</p>
+        </div>
+    </footer>
+
+    <div class="floating-contact-box">
+        <a href="tel:0921926262" class="floating-btn btn-float-phone floating-btn-animated" title="Gọi ngay cho Hotline">
+            <span>📞</span>
+        </a>
+        <a href="https://zalo.me/0921926262" target="_blank" class="floating-btn btn-float-zalo floating-btn-animated" title="Nhắn tin qua Zalo">
+            <span class="zalo-text">Zalo</span>
+        </a>
+    </div>
+
+    <script>
+        /* --- 1. XỬ LÝ HIỆU ỨNG CHỮ TRÊN THANH TIÊU ĐỀ SÁNG THEO MỤC ĐANG LƯỚT --- */
+        const sections = document.querySelectorAll('section, .hero');
+        const navLinks = document.querySelectorAll('nav ul li a');
+
+        window.addEventListener('scroll', () => {
+            let currentSectionId = '';
+            
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (window.pageYOffset >= (sectionTop - 120)) {
+                    currentSectionId = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (currentSectionId === null || currentSectionId === '') {
+                    if (link.getAttribute('href') === '#') {
+                        link.classList.add('active');
+                    }
+                } else if (link.getAttribute('href').includes(currentSectionId)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        /* --- 2. XỬ LÝ ĐỒNG THỜI GOOGLE SHEETS VÀ ZALO KHI SUBMIT FORM --- */
+        document.getElementById('registrationForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('fullName').value.trim();
+            const phone = document.getElementById('phoneNumber').value.trim();
+            const service = document.getElementById('serviceSelect').value;
+            const note = document.getElementById('noteText').value.trim();
+
+            const submitButton = document.querySelector('.btn-submit');
+            submitButton.innerText = "Đang xử lý...";
+            submitButton.disabled = true;
+
+            const formData = {
+                name: name,
+                phone: phone,
+                service: service,
+                note: note
+            };
+
+            const scriptUrl = "DÁN_LINK_GOOGLE_APPS_SCRIPT_CỦA_BẠN_VÀO_ĐÂY"; 
+
+            fetch(scriptUrl, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(() => {
+                const myZaloPhone = "0921926262"; 
+
+                let message = `Yêu cầu tư vấn mới từ Website:\n`;
+                message += `- Họ tên: ${name}\n`;
+                message += `- Số điện thoại: ${phone}\n`;
+                message += `- Dịch vụ: ${service}\n`;
+                if(note) {
+                    message += `- Ghi chú thêm: ${note}`;
+                }
+
+                const encodedMessage = encodeURIComponent(message);
+                const zaloUrl = `https://zalo.me/${myZaloPhone}?text=${encodedMessage}`;
+
+                submitButton.innerText = "Gửi Yêu Cầu Tư Vấn";
+                submitButton.disabled = false;
+
+                alert("Hệ thống đã ghi nhận thông tin đăng ký thành công! Trình duyệt sẽ tự động kết nối thẳng đến Zalo hỗ trợ của HTX.");
+                window.open(zaloUrl, '_blank');
+
+                document.getElementById('registrationForm').reset();
+            })
+            .catch(error => {
+                console.error('Lỗi:', error);
+                alert('Có lỗi xảy ra trong tiến trình gửi thông tin. Vui lòng liên hệ số hotline trực tiếp!');
+                submitButton.innerText = "Gửi Yêu Cầu Tư Vấn";
+                submitButton.disabled = false;
+            });
+        });
+    </script>
+
+</body>
+</html>
